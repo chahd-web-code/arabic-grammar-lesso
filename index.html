@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>رحلة في رحاب أسلوب الاختصاص</title>
+    <link rel="stylesheet" href="arbb.css">
+    </head>
+<body>
+
+    <div id="stars-container"></div>
+
+    <div id="progress-bar"></div>
+
+    <section class="hero-section" id="hero">
+        <div class="hero-content">
+            <h1 class="main-title reveal-text">أسرار <span class="highlight">الاختصاص</span></h1>
+            <p class="subtitle delay-1">اكتشف خفايا هذا الأسلوب اللغوي الفريد...</p>
+            <a href="#definition" class="scroll-down-btn delay-2">ابدأ الرحلة 👇</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <section class="card reveal-on-scroll" id="definition">
+            <h2><i class="fas fa-search"></i> 1.  تعريف أسلوب الاختصاص</h2>
+            <div class="content-box">
+                <p>تخيل أنك تبحث عن شخص محدد في حشد كبير... أسلوب الاختصاص يفعل ذلك تماماً في اللغة!</p>
+                <p>هو أسلوب يُذكر فيه اسم ظاهر بعد ضمير <strong>(للمتكلم غالباً أو للمخاطب أحياناً)</strong> لبيان المقصود من هذا الضمير وتخصيصه.</p>
+                <div class="example-box interactive-example">
+                    <span class="typewriter-text" data-text="مثال: نحن —الأطباءَ— نعالج المرضى."></span>
+                    <p class="explanation">(كلمة 'الأطباء' أزالت الغموض عن الضمير 'نحن').</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="card reveal-on-scroll" id="elements">
+            <h2><i class="fas fa-cubes"></i> 2.  العناصر الأساسية</h2>
+            <p>يتكون هذا الأسلوب من ركنين لا غنى عنهما. حرك الفأرة فوقهما لتكتشف المزيد:</p>
+            <div class="grid-elements">
+                <div class="element-item hover-effect" data-tilt>
+                    <h3><i class="fas fa-user-circle"></i> الضمير</h3>
+                    <div class="details">
+                        <p><strong>للمتكلم:</strong> (أنا، نحن، إننا، علينا، بنا).</p>
+                        <p><strong>للمخاطب:</strong> (أنتَ، أنتم، لكم، عليك).</p>
+                        <p class="warning">⚠️ تنبيه: ضمير الغائب لا يشارك في هذه اللعبة!</p>
+                    </div>
+                </div>
+                <div class="element-item hover-effect" data-tilt>
+                    <h3><i class="fas fa-tag"></i> الاسم المختص</h3>
+                    <div class="details">
+                        <p>هو البطل الذي يفسر الغموض.</p>
+                        <p>يأتي دائماً محمياً بين مطتين (— —).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card reveal-on-scroll" id="cases">
+            <h2><i class="fas fa-list-ul"></i> 3. الحالات الثلاث</h2>
+            <p>انقر على كل حالة لتكشف عن مثالها السري:</p>
+            
+            <div class="cases-container">
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>الحالة الأولي</h3>
+                            <p>معرف بـ (ال)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>"نحن الطلبةَ نطلبُ العلمَ."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>الحالة الثانية</h3>
+                            <p>مضاف إلى معرفة</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>"نحن طلابَ العلمِ نجتهدُ."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="flip-card" onclick="flipCard(this)">
+                    <div class="flip-card-inner">
+                        <div class="flip-card-front">
+                            <h3>الحالة الثالثة</h3>
+                            <p>بلفظ (أيها) أو (أيتها)</p>
+                        </div>
+                        <div class="flip-card-back">
+                            <p>"بكم أيها الشبابُ تنهضُ الأمةُ."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="card reveal-on-scroll grammar-highlight" id="grammar">
+            <h2><i class="fas fa-gavel"></i> 4.  القاعدة الإعرابية</h2>
+            <div class="grammar-box hover-lift">
+                <p>هنا تكمن الحقيقة... الاسم المختص يُعرب دائماً في محل نصب مفعول به!</p>
+                <div class="details-toggle" onclick="toggleGrammarDetails()">كشف التفاصيل الإعرابية <span class="arrow">▼</span></div>
+                <div id="grammar-details" class="hidden-details">
+                    <p><strong>أ- إعراب (المعرف بـ ال والمضاف):</strong></p>
+                    <blockquote class="code-style animation-border">
+                        مفعول به منصوب لفعل محذوف وجوباً تقديره (أخصُّ) أو (أعني) أو (أقصدُ).
+                    </blockquote>
+                </div>
+            </div>
+        </section>
+
+        <div class="image-placeholder reveal-on-scroll">
+             <p>  HNA NDIRO  TSWR</p>
+             </div>
+
+        <section class="card apply-section reveal-on-scroll" id="apply">
+            <h2><i class="fas fa-rocket"></i> 5. اختبار الانطلاق: هل أنت مستعد؟</h2>
+            <p>بعد هذه الرحلة، حان الوقت لتختبر مهاراتك. انتظر تحديات التمرير القادمة...</p>
+            <button class="challenge-btn">ابدأ التحدي</button>
+        </section>
+    </div>
+
+    <div id="mouse-trail"></div>
+
+    <script src="rt.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/vanilla-tilt/1.7.2/vanilla-tilt.min.js"></script>
+    <script src="https://kit.fontawesome.com/your-font-awesome-kit.js" crossorigin="anonymous"></script>
+</body>
+</html>

@@ -1,0 +1,332 @@
+/* --- الإعدادات العامة والتغيرات --- */
+:root {
+    --bg-dark: #050509; /* أسود فضائي قارب جداً */
+    --card-bg: #10101a; /* خلفية البطاقات داكنة قليلاً */
+    --text-light: #e0e0e0;
+    --primary-beige: #f5f5dc; /* البيج */
+    --primary-maroon: #800000; /* المارون */
+    --primary-vere: #4b5320; /* فير مينيتاير - أخضر عسكري */
+    --accent-gold: #ffcc00; /* لون ذهبي للتمييز */
+    --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-shadow: none !important; /* إزالة الظلال الافتراضية لزيادة الغموض */
+    outline: none;
+}
+
+body {
+    font-family: 'Amiri', 'Tajawal', serif; /* خطوط عربية أنيقة */
+    background-color: var(--bg-dark);
+    color: var(--text-light);
+    overflow-x: hidden;
+    line-height: 1.8;
+}
+/* --- خلفية النجوم وتتبع الفأرة --- */
+#stars-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: -1;
+    /* سيتم إضافة النجوم بواسطة JS */
+}
+
+#mouse-trail {
+    position: fixed;
+    width: 10px;
+    height: 10px;
+    background: rgba(245, 245, 220, 0.3); /* بيج شفاف */
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.2s, height 0.2s, background 0.2s;
+}
+
+/* --- شريط التقدم --- */
+#progress-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    height: 4px;
+    background: linear-gradient(to right, var(--primary-maroon), var(--primary-vere));
+    width: 0%;
+    z-index: 10000;
+}
+
+/* --- قسم البداية الغامض (Hero) --- */
+.hero-section {
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    position: relative;
+}
+
+.main-title {
+    font-size: 5rem;
+    font-weight: 900;
+    margin-bottom: 20px;
+    color: var(--text-light);
+    position: relative;
+    overflow: hidden; /* لتأثير كشف النص */
+}
+
+.highlight {
+    color: var(--accent-gold);
+    text-shadow: 0 0 15px rgba(255, 204, 0, 0.7);
+}
+
+.subtitle {
+    font-size: 1.5rem;
+    opacity: 0; /* للبدء غير مرئية */
+}
+
+.scroll-down-btn {
+    display: inline-block;
+    margin-top: 40px;
+    padding: 15px 30px;
+    background: none;
+    border: 2px solid var(--primary-beige);
+    color: var(--primary-beige);
+    text-decoration: none;
+    border-radius: 50px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: var(--transition-smooth);
+    opacity: 0; /* للبدء غير مرئية */
+}
+
+.scroll-down-btn:hover {
+    background: var(--primary-beige);
+    color: var(--bg-dark);
+    box-shadow: 0 0 20px rgba(245, 245, 220, 0.5);
+}
+
+/* --- البطاقات والأقسام --- */
+.container {
+    max-width: 1000px;
+    margin: auto;
+    padding: 40px 20px;
+}
+
+.card {
+    background-color: var(--card-bg);
+    margin: 60px 0;
+    padding: 40px;
+    border-radius: 15px;
+    border-left: 5px solid transparent; /* للتحريك عند التمرير */
+    transition: var(--transition-smooth);
+    position: relative;
+    overflow: hidden;
+}
+
+.card h2 {
+    color: var(--primary-vere); /* فير مينيتاير للعناوين */
+    margin-bottom: 25px;
+    font-size: 2.2rem;
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+/* --- تأثيرات JavaScript عند التمرير --- */
+.reveal-on-scroll {
+    opacity: 0;
+    transform: translateY(50px);
+    transition: opacity 1s, transform 1s;
+}
+
+.reveal-on-scroll.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.reveal-on-scroll.visible {
+    border-left: 5px solid var(--primary-maroon); /* تحويل الحدود للبارون عند الظهور */
+}
+
+/* --- عناصر الشبكة وتأثير التميل --- */
+.grid-elements {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.element-item {
+    background: rgba(255, 255, 255, 0.03);
+    padding: 30px;
+    border-radius: 10px;
+    transition: var(--transition-smooth);
+    cursor: pointer;
+    border: 1px solid transparent;
+}
+
+.element-item:hover {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(245, 245, 220, 0.2);
+}
+
+.element-item h3 {
+    color: var(--primary-beige); /* بيج لعناوين العناصر */
+    margin-bottom: 15px;
+    
+   display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* --- البطاقات الدوارة الحالات --- */
+.cases-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 35px;
+}
+
+.flip-card {
+    background-color: transparent;
+    height: 200px;
+    perspective: 1000px; /* لتأثير 3D */
+    cursor: pointer;
+}
+
+.flip-card-inner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    transform-style: preserve-3d;
+}
+
+.flip-card.flipped .flip-card-inner {
+    transform: rotateY(180deg);
+}
+
+.flip-card-front, .flip-card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    -webkit-backface-visibility: hidden; /* إخفاء الخلفية */
+    backface-visibility: hidden;
+    border-radius: 12px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.flip-card-front {
+    background-color: #1a1a2e;
+    border: 2px solid var(--primary-maroon);
+    color: var(--text-light);
+}
+
+.flip-card-front h3 {
+    color: var(--accent-gold);
+    margin-bottom: 10px;
+}
+
+.flip-card-back {
+    background-color: var(--primary-vere); /* فير مينيتاير للخلف */
+    color: var(--primary-beige);
+    transform: rotateY(180deg);
+    font-weight: bold;
+}
+
+/* --- الإعراب وتأثيرات الإظهار --- */
+.grammar-box {
+    background: rgba(128, 0, 0, 0.1); /* مارون شفاف جداً */
+    border: 1px solid var(--primary-maroon);
+    padding: 25px;
+    border-radius: 12px;
+    transition: var(--transition-smooth);
+}
+
+.grammar-box.hover-lift:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 20px rgba(128, 0, 0, 0.2);
+}
+
+.details-toggle {
+    color: var(--primary-beige);
+    cursor: pointer;
+    margin-top: 15px;
+    font-weight: bold;
+}
+
+.hidden-details {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease-out, opacity 0.3s;
+    opacity: 0;
+}
+
+.hidden-details.show {
+    max-height: 500px; /* قيمة اعتباطية كبيرة كافية */
+    opacity: 1;
+    margin-top: 20px;
+}
+
+.code-style {
+    background: #08080c;
+    color: var(--accent-gold);
+    padding: 15px;
+    border-right: 4px solid var(--accent-gold);
+    margin-top: 15px;
+    position: relative;
+}
+
+/* أنيميشن حدود الاقتباس الإعرابي */
+.animation-border::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0%;
+    height: 2px;
+    background: var(--accent-gold);
+    transition: width 1s ease-in-out;
+}
+
+.card.visible .animation-border::after {
+    width: 100%;
+}
+
+/* --- زر التحدي ومساحة الصور --- */
+.challenge-btn {
+    margin-top: 30px;
+    padding: 12px 25px;
+    background: var(--primary-maroon);
+    color: white;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: var(--transition-smooth);
+}
+
+.challenge-btn:hover {
+    background: var(--primary-vere);
+    box-shadow: 0 0 15px rgba(75, 83, 32, 0.5);
+}
+
+.image-placeholder {
+    height: 250px;
+    border: 2px dashed rgba(245, 245, 220, 0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 40px 0;
+    color: rgba(245, 245, 220, 0.5);
+}                         
+
+                
